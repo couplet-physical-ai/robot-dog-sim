@@ -1,0 +1,9 @@
+Copyright 2026 Exowatt, Inc.
+
+This fresh export contains only original kinematic simulation code and synthetic arena logic. The complete robot-dog safety controller, hardware adapters, SDKs, bridges, physics backends, pretrained policies, third-party models, binaries, and media are excluded.
+
+The Go2 name and joint labels are used only to describe a simplified simulated quadruped model. No vendor code, SDK, hardware-control implementation, robot model, or vendor asset is included or implied to be endorsed.
+
+NumPy is fetched separately from its public package source under its BSD-3-Clause license; pytest is a development dependency fetched separately under its MIT license. Neither is bundled here.
+
+The optional ``robot-dog`` integration depends on the separately published ``couplet-physical-ai/robot-dog`` package at commit ``357aa07a77306ce44689a2f931fe92c134065fd3``, under that project's Apache-2.0 license. Its source and license are fetched independently when the extra is installed; no ``robot-dog`` code is copied into or relicensed by this export.

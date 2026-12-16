@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robot-dog-sim"
+version = "0.1.0"
+description = "Deterministic CPU kinematic quadruped simulator using synthetic worlds."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+robot-dog = ["robot-dog"]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+# Optional integration against the public, vendor-neutral telemetry port.
+[tool.uv.sources]
+robot-dog = { git = "https://github.com/couplet-physical-ai/robot-dog.git", rev = "357aa07a77306ce44689a2f931fe92c134065fd3" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/robot_dog_sim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-config", "--strict-markers"]
